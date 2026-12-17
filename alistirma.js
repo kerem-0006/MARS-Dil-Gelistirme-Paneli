@@ -1,9 +1,4 @@
-/* Kâğıt gibi alıştırma motoru (2026-10-27): midterm sayfaları ve gramer-8'in alıştırma bölümleri.
-   İçerik bu dosyada DEĞİL, her sayfanın içinde (window.ALISTIRMA) durur: bu dosya şifresiz yayınlanır, sayfalar şifreli.
-   Tipler: bosluk (cümlede boşluk) · metin (paragrafta boşluk) · cumle (tam cümle yaz) · secmeli (test) ·
-   metinsecmeli (paragraf + test) · dy (doğru/yanlış) · kutu (kutudan harf) · hata (altı çizili yanlış) · eslestir (harf seç).
-   2026-11-26: hata tipinde S.n ile 3-5 seçenek (Akdoğan error correction 5 altı çizili yer).
-   Her bölüm ayrı kontrol edilir; sayfa sonunda toplam ve "MARS'a gönder". Yazılan cevaplar o tarayıcıda saklanır. */
+ 
 (function () {
   var V = window.ALISTIRMA;
   var kok = document.getElementById('alistirma');
@@ -60,7 +55,7 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  // gramer sayfalarındaki karşılaştırmanın aynısı: büyük/küçük harf, kesme işareti ve kısaltma farkı yanlış sayılmaz
+
   function norm(s) {
     s = String(s).replace(/[–—]/g, '-');
     if (/^\s*(-|x|0|yok|no article|artikel yok)\s*$/i.test(s)) return '-';
@@ -70,7 +65,7 @@
       .replace(/n't\b/g, ' not').replace(/'re\b/g, ' are').replace(/'s\b/g, ' is')
       .replace(/[^a-z0-9' -]/g, ' ').replace(/\s+/g, ' ').trim();
   }
-  // kati: kısaltma istenen soru · kısaltılmış biçim birebir aranır
+
   function kati(s) { return String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.?!,]+\s*$/, '').replace(/\s+/g, ' ').trim(); }
   function uyar(girdi, cevap, k) {
     if (!String(girdi).trim()) return false;
@@ -86,7 +81,6 @@
 
   var bolumler = [];
 
-  // yazı kutusu: id ile saklanan değer geri gelir
   function kutu(id, sinif, ph) {
     var i = document.createElement('input');
     i.type = 'text'; i.className = 'al-in' + (sinif ? ' ' + sinif : ''); i.autocomplete = 'off'; i.spellcheck = false;
@@ -95,10 +89,10 @@
     i.addEventListener('input', function () { kayit[id] = i.value; sakla(); i.classList.remove('ok', 'no', 'goster'); });
     return i;
   }
-  // metindeki ___ ya da [[n]] işaretlerini kutuya çevirir
+
   function satir(html, kutular) {
     var p = document.createElement('p'); p.className = 'al-st'; p.lang = 'en'; p.innerHTML = html;
-    // kutusu olmayan boşluk (test, doğru/yanlış, hata soruları) çizgi olarak görünür; 2026-11-11'e kadar "undefined" yazıyordu
+
     p.querySelectorAll('i.yer').forEach(function (y, k) {
       if (kutular[k]) { y.replaceWith(kutular[k]); return; }
       var b = document.createElement('span'); b.className = 'al-bos'; b.textContent = '______'; y.replaceWith(b);
@@ -129,7 +123,6 @@
   function sec_(w, k) { w.querySelectorAll('.al-op').forEach(function (x) { x.setAttribute('aria-pressed', +x.dataset.k === k ? 'true' : 'false'); }); }
   function secili(w) { var b = w.querySelector('.al-op[aria-pressed="true"]'); return b ? +b.dataset.k : -1; }
 
-  // ___ → kutu yeri; {a:altı çizili} → harfli alt çizgi
   function hazirla(s) {
     return esc(s).replace(/_{3,}/g, '<i class="yer"></i>')
       .replace(/\{([a-e]):([^}]*)\}/g, function (m, h, t) { return '<span class="al-alt">' + t + '<sub>' + h + ')</sub></span>'; });

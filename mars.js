@@ -1,6 +1,4 @@
-/* MARS'a gönder ve Sonucu kopyala: bütün çalışma sayfalarının ortak tuşları (2026-10-13).
-   Gönder: Kerem'in Mac'inde MARS paneli açıksa sonuç doğrudan ilerleme tablosuna yazılır.
-   Panel kapalıysa ya da telefondaysan sonuç panoya kopyalanır, MARS'a yapıştırılır. */
+ 
 (function () {
   var ADRES = 'http://127.0.0.1:8765/api/sonuc';
 
@@ -17,8 +15,7 @@
 
   function yaz(el, metin, tur) { if (!el) return; el.textContent = metin; el.className = 'note mars-durum' + (tur ? ' ' + tur : ''); }
 
-  /* veri: {tur, ad, dogru, toplam, kacan[]} ya da {tur, ad, parca:[{unite, sorulan, dogru, yarim}], kacan[]}
-     metin: panoya giden düz metin · durum: mesajın yazılacağı öğe */
+   
   function gonder(veri, metin, durum, tus) {
     if (tus) tus.disabled = true;
     yaz(durum, 'Gönderiliyor...');
@@ -42,7 +39,7 @@
     } catch (e) { if (!bitti) { bitti = true; clearTimeout(zaman); yedek(); } }
   }
 
-  /* Sonuç alanına iki tuşu koyar. kutu: tuşların ekleneceği öğe */
+   
   function tuslar(kutu, veriFn, metinFn) {
     var w = document.createElement('div'); w.className = 'mars-tuslar';
     w.innerHTML = '<button class="btn primary" type="button">MARS\'a gönder</button><button class="btn" type="button">Sonucu kopyala</button><p class="note mars-durum" aria-live="polite"></p>';
