@@ -4,79 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
 <title>Listening · Hazırlık</title>
 <style>
-:root { --bg:#7a3214; --sheet:#323232; --line:#262626; --ink:#e3e3e3; --muted:#c9cdd4; --teal:#ffa070; --bad:#ff8a80; color-scheme: dark; }
+ 
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 17px/1.5 "Helvetica Neue", Arial, system-ui, sans-serif; padding: 16px; }
-form { width: min(420px, 100%); display: grid; gap: 12px; background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; padding: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.30), 0 10px 28px rgba(0,0,0,.35); }
-h1 { margin: 0 0 8px; display: flex; align-items: center; justify-content: center; gap: 9px; line-height: 1; }
-/* logo ile yazı tek parça, "B · yan yana, çizgili" (Kerem 2026-10-20 14:39): Mars | iki satır yazı */
+html, body { height: 100%; margin: 0; background: #7a3214; color-scheme: dark; }
+#giris { position: fixed; inset: 0; overflow: hidden; background: #110d0c; color: #f3e9e1; font: 14px/1.5 "Helvetica Neue", Arial, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+#giris[hidden] { display: none; }
+#sahne { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#giris.yalin { background: radial-gradient(120vmax 120vmax at 50% calc(60% + 120vmax), #1a1210 0 99.2%, #ffb48c 99.6%, #7a3214 100.4%, #110d0c 108%); }
+#giris.yalin #sahne { display: none; }
+form { position: absolute; left: 50%; top: calc(var(--gy, 100vh) * .335); width: min(296px, calc(100vw - 48px)); display: grid; justify-items: center; transform: translate(-50%, -50%); transition: opacity .26s ease, transform .5s cubic-bezier(.5, 0, .9, .4); }
+ 
+.logo { margin: 0 0 28px; display: flex; align-items: center; justify-content: center; gap: 9px; line-height: 1; }
 .logo .m { height: 25px; width: auto; flex: none; filter: brightness(0) invert(1); }
-.logo .a { font: 800 12.5px/1.05 "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif; letter-spacing: .01em; color: var(--ink); text-align: left; border-left: 2px solid #5a5a5a; padding: 2px 0 2px 9px; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
-.gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-p { margin: 0; color: var(--muted); font-size: 15px; }
-input { font: inherit; color: var(--ink); background: #464646; border: 1px solid #575757; border-radius: 10px; padding: 12px; }
-input:focus { outline: 2px solid var(--teal); border-color: transparent; }
-button { font: 700 16px/1 inherit; font-family: inherit; color: var(--sheet); background: var(--teal); border: 0; border-radius: 10px; padding: 14px; cursor: pointer; }
-button:disabled { opacity: .6; cursor: wait; }
-#hata { color: var(--bad); min-height: 1.5em; text-align: center; }
-.satir { display: flex; gap: 8px; }
-.satir input { flex: 1; min-width: 0; }
-.satir button { padding: 0 16px; font-size: 14px; }
-.satir input { font-size: 15px; padding: 8px 11px; border-radius: 9px; }
-.satir button { border-radius: 9px; }
-/* iPhone 16 px'ten küçük kutuya dokununca ekranı yakınlaştırır; telefonda 16 px */
-@media (max-width: 600px) { .satir input { font-size: 16px; } }
-</style>
+.logo .a { font: 800 12.5px/1.05 "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif; letter-spacing: .01em; color: #f3e9e1; text-align: left; border-left: 1px solid rgba(255, 236, 224, .34); padding: 2px 0 2px 10px; }
+.satir { position: relative; width: 100%; }
+input { width: 100%; height: 46px; padding: 0 74px 0 20px; font: 400 15px/22px "Helvetica Neue", Arial, system-ui, sans-serif; color: #fff; caret-color: #ffa070; background: rgba(33, 25, 22, .66); border: 1px solid rgba(255, 232, 218, .17); border-radius: 23px; outline: none; -webkit-appearance: none; appearance: none; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 18px 44px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .06); transition: border-color .25s ease, background-color .25s ease, box-shadow .25s ease; }
+input:not(:placeholder-shown) { font-size: 18px; letter-spacing: .1em; }
+input::selection { color: #fff; background: rgba(255, 150, 105, .38); }
+input::placeholder { color: #b8a89d; opacity: 1; }
+input:focus { border-color: rgba(255, 170, 130, .58); box-shadow: 0 18px 44px rgba(0, 0, 0, .42), 0 0 0 4px rgba(255, 150, 105, .13), inset 0 1px 0 rgba(255, 255, 255, .06); }
+input:-webkit-autofill { -webkit-text-fill-color: #fff; box-shadow: inset 0 0 0 40px #211916, 0 0 0 4px rgba(255, 150, 105, .13); }
+button { position: absolute; right: 5px; top: 5px; height: 36px; min-width: 60px; padding: 0 17px; font: 600 13px/36px "Helvetica Neue", Arial, system-ui, sans-serif; color: #f3e9e1; background: rgba(255, 232, 218, .11); border: 0; border-radius: 18px; cursor: pointer; -webkit-appearance: none; appearance: none; transition: background-color .25s ease, color .25s ease, transform .15s ease; }
+input:not(:placeholder-shown) + button { color: #25120a; background: #ffa070; }
+button:hover { background: rgba(255, 232, 218, .2); }
+input:not(:placeholder-shown) + button:hover { background: #ffb48c; }
+button:active { transform: scale(.96); }
+button:focus-visible { outline: 2px solid #ffd2b8; outline-offset: 2px; }
+button:disabled { cursor: wait; }
+.bekle button { color: transparent !important; }
+.bekle button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid rgba(37, 18, 10, .3); border-top-color: #25120a; border-radius: 50%; animation: don .7s linear infinite; }
+#hata { margin: 12px 0 0; min-height: 18px; font-size: 12.5px; line-height: 18px; color: #ffb9a6; text-align: center; }
+.perde { position: absolute; inset: 0; background: #7a3214; pointer-events: none; opacity: 1; transition: opacity .9s ease; }
+ 
+.hazir .perde { opacity: 0; }
+.logo, .satir { opacity: 0; transform: translateY(10px); transition: opacity .8s ease .35s, transform 1s cubic-bezier(.16, 1, .3, 1) .35s; }
+.satir { transition-delay: .5s; }
+.hazir .logo, .hazir .satir { opacity: 1; transform: none; }
+.yanlis .satir { animation: salla .42s cubic-bezier(.36, .07, .19, .97); }
+.yanlis input { border-color: rgba(255, 130, 105, .75); }
+.aciliyor form { opacity: 0; transform: translate(-50%, calc(-50% - 22px)); pointer-events: none; }
+.aciliyor .perde { opacity: 1; transition: opacity .44s cubic-bezier(.5, 0, .8, .6) .36s; }
+@keyframes salla { 15% { transform: translateX(-7px); } 35% { transform: translateX(6px); } 55% { transform: translateX(-4px); } 75% { transform: translateX(2px); } }
+@keyframes don { to { transform: rotate(1turn); } }
+@media (max-width: 600px) { input { font-size: 16px; } .logo { margin-bottom: 24px; } }  
+@media (max-height: 440px) { form { top: calc(var(--gy, 100vh) * .36); } .logo { margin-bottom: 14px; } #hata { margin-top: 8px; } }
+@media (prefers-reduced-motion: reduce) { .logo, .satir, .perde, form { transition-duration: .01s !important; transition-delay: 0s !important; } .yanlis .satir { animation: none; } .aciliyor .perde { transition: opacity .2s linear !important; } }
+#sahne{position:fixed;pointer-events:none}#giris{background:transparent}.yalin #giris{background:#110d0c}html,body,.perde{background:#0b0908}</style>
 </head>
 <body>
-<form id="f" hidden>
-  <h1 class="logo"><img class="m" src="ma-logo.png" alt="Ma"><span class="a">dil geliştirme<br>paneli</span></h1>
-  <div class="satir">
-    <input id="s" type="password" autocomplete="current-password" aria-label="Şifre" placeholder="Şifre" required>
-    <button id="b" type="submit">Gir</button>
-  </div>
-  <p id="hata" role="alert"></p>
-</form>
+<main id="giris" hidden>
+
+  <form id="f">
+    <h1 class="logo"><img class="m" src="ma-logo.png" alt="Ma"><span class="a">dil geliştirme<br>paneli</span></h1>
+    <div class="satir">
+      <input id="s" type="password" autocomplete="current-password" aria-label="Şifre" placeholder="Şifre" required>
+      <button id="b" type="submit">Gir</button>
+    </div>
+    <p id="hata" role="alert"></p>
+  </form>
+  <div class="perde" aria-hidden="true"></div>
+</main>
 <noscript>Bu sayfa için tarayıcıda JavaScript açık olmalı.</noscript>
-<script>
-(function () {
-  var TUZ = 'Jq2PDg2T+nObhrcB090wjg==', IV = '2HNCpG9Vl1TosDB9', VERI = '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', TEKRAR = 250000, ANAHTAR = 'hazirlik-anahtar', CIHAZ = 'hazirlik-cihaz';
-  function bayt(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
-  function ac(ham) {
-    return crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt'])
-      .then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: bayt(IV) }, k, bayt(VERI)); })
-      .then(function (d) { var html = new TextDecoder().decode(d);
-        // sayfa tam yüklenmeden document.open çağrılırsa şifre ekranı silinmez, içerik altına eklenir; yüklenmeyi bekle
-        return new Promise(function (r) { if (document.readyState === 'complete') r(); else addEventListener('load', function () { r(); }, { once: true }); })
-          .then(function () { document.open(); document.write(html); document.close(); }); });
-  }
-  function formuGoster() { var f = document.getElementById('f'); f.hidden = false; document.getElementById('s').focus(); }
-  // Kerem 2026-10-20 14:10: "her girişte şifre istenecek" → anahtar yalnız bu sekmede (sessionStorage), sekme kapanınca silinir; eski kalıcı kaydı da sil
-  try { localStorage.removeItem(ANAHTAR); } catch (e) {}
-  // Kerem'in bilgisayarı: kalıcı cihaz kaydı varsa şifre hiç sorulmaz
-  var hatirla = location.hash === '#bu-cihazi-hatirla';
-  if (location.hash === '#bu-cihazi-unut') { try { localStorage.removeItem(CIHAZ); sessionStorage.removeItem(ANAHTAR); } catch (e) {} }
-  if (hatirla || location.hash === '#bu-cihazi-unut') history.replaceState(null, '', location.pathname + location.search);
-  // Kerem'e özel şifresiz bağlantı (Kerem 2026-10-20 14:46): adres #k=<anahtar> ile gelirse şifre sorulmaz, tarayıcı da kalıcı hatırlanır.
-  // Anahtar yalnız 08-VERI-HAVUZU/sirlar.md içinde ve panelin site tuşunda durur; adres çubuğundan hemen silinir.
-  var ozel = null, m = location.hash.match(/^#k=([A-Za-z0-9_-]{43})$/);
-  if (m) { ozel = m[1].replace(/-/g, '+').replace(/_/g, '/') + '='; hatirla = true; history.replaceState(null, '', location.pathname + location.search); }
-  var kayitli = ozel; try { kayitli = kayitli || localStorage.getItem(CIHAZ) || sessionStorage.getItem(ANAHTAR); } catch (e) {}
-  (kayitli ? ac(bayt(kayitli)).then(function () { try { sessionStorage.setItem(ANAHTAR, kayitli); if (hatirla) localStorage.setItem(CIHAZ, kayitli); } catch (e) {} }) : Promise.reject()).catch(formuGoster);
-  document.getElementById('f').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var b = document.getElementById('b'), h = document.getElementById('hata'); b.disabled = true; h.textContent = '';
-    crypto.subtle.importKey('raw', new TextEncoder().encode(document.getElementById('s').value), 'PBKDF2', false, ['deriveBits'])
-      .then(function (k) { return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: bayt(TUZ), iterations: TEKRAR, hash: 'SHA-256' }, k, 256); })
-      .then(function (ham) { var s = btoa(String.fromCharCode.apply(null, new Uint8Array(ham))); return ac(ham).then(function () { try { sessionStorage.setItem(ANAHTAR, s); if (hatirla) localStorage.setItem(CIHAZ, s); } catch (e) {} }); })
-      .catch(function () { b.disabled = false; h.textContent = 'Şifre yanlış, tekrar dene.'; });
-  });
-})();
-</script>
-</body>
-</html>
+<script>window.KABUK={"ad":"listening.html","tuz":"Jq2PDg2T+nObhrcB090wjg==","tekrar":250000,"tema":"html:root{--bg:#070606!important;--sheet:#161413!important;--paper:#100f0e!important;--ink:#f7eee7!important;--muted:#c7bab1!important;--teal:#ffab80!important;--teal-soft:#39231a!important;--line:#3b322e!important;--tile-a:#191513!important;--tile-b:#211917!important;color-scheme:dark;background:#080706;scroll-padding-top:88px}\nhtml[data-tur=calisma]{--bg:#000!important;background:#000}\nhtml body{background:transparent!important;min-height:100vh;margin:0;padding-top:80px;isolation:isolate}\n#sahne{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}\n[data-tur=calisma] #sahne{opacity:.38}\nhtml body .wrap{padding-bottom:110px;min-width:0}\nhtml body :is(.card,.setup,.result,.rule-sec,.q,.passage,a.item,.toc a){box-shadow:none!important;border-radius:18px}\nhtml body a.item{position:relative;padding:20px 24px;background:linear-gradient(115deg,#201a17eb,#121111f5);transition:background .25s,border-color .25s,translate .25s}\nhtml body a.item:hover,html body a.item:focus-visible{border-color:#ea976a;background:#2b1e18;translate:0 -2px}\na.item .iz{color:#ffb68b;font:700 14px system-ui}\n#ust,#yan-sayfa{display:flex;align-items:center;justify-content:space-between;font:14px/1.3 \"Atkinson Hyperlegible\",system-ui;color:#dfd1c8;gap:12px}\n#ust{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px clamp(14px,4vw,56px);min-height:70px;background:#0b0908e8;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}\n#ust.kok{background:none;border:0;backdrop-filter:none}\n#ust a,#yan-sayfa a{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;white-space:nowrap}\n#ust .m{width:auto;height:25px;filter:brightness(0) invert(1)}\n#ust .a{font:800 12px/1.05 \"Bricolage Grotesque\",system-ui;border-left:1px solid #ffffff40;padding-left:10px;text-align:left}\n#ust .iz-yol,#ust .sag{display:flex;align-items:center;gap:12px;min-width:0}\n#ust .iz-yol{overflow:hidden}#ust .iz-yol a{display:block;overflow:hidden;text-overflow:ellipsis}\n#ust i{color:#83685a}#ust .son,#ust a:hover,#yan-sayfa a:hover{color:#ffb98e}\n#ust .yan{border:1px solid #ffffff30;border-radius:50%;padding:8px}\n#ust svg,#yan-sayfa svg{width:17px;height:17px;flex:none}\n#yan-sayfa{max-width:730px;margin:0 auto;padding:16px 16px 60px}\n#yan-sayfa a{white-space:normal;max-width:49%;overflow-wrap:anywhere}#yan-sayfa .s{text-align:right}\nhtml:not(.yalin)[data-tur=secim] body{overflow:hidden}\nhtml:not(.yalin) #dil-sec{position:fixed;inset:0;pointer-events:none;display:block}\nhtml:not(.yalin) #dil-sec .eyebrow{display:none}\nhtml:not(.yalin) #dil-sec .dil-t{position:absolute;top:0;left:0;width:var(--en);height:var(--ad);padding:0;pointer-events:auto;background:none;box-shadow:none;border:none;color:transparent}\nhtml:not(.yalin) #dil-sec .dil-t>*{opacity:0}\nhtml:not(.yalin) #dil-sec .dil-t:focus-visible{outline:2px solid #ffd6ac}\n#ust .dil-bar{margin:0}\n[data-sayfa=index] .bolum>.back{display:none}\n@media(max-width:760px){#ust .iz-yol>*:not(.son),#ust.dilli .iz-yol,#ust .a{display:none}#ust .sag{gap:5px}#ust .m{height:21px}#ust{gap:6px;padding:13px 10px;min-height:62px}#ust .dil-bar{gap:0}#ust .dil-bar button{padding:7px clamp(3px,1.6vw,11px);font-size:clamp(11px,3.2vw,14px)}html body{padding-top:64px}html body a.item{padding:15px}}\n@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}\n#ust svg,#yan-sayfa svg{fill:none;stroke:currentColor;stroke-width:1.5}\nhtml:not(.yalin) #dil-sec .dil-t:hover{background:transparent!important;box-shadow:none!important;border:0!important}\n@media(max-width:950px) and (max-height:440px){html body textarea:focus{max-height:38dvh;min-height:0;overflow:auto}}\n@media(max-width:600px){html body :is(textarea,input[type=text]){font-size:max(16px,1em)}}\n","yazi":[{"a":"Amiri Quran","d":"amiri-400-arabic.woff2","w":"400","s":"normal","u":"U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1"},{"a":"Atkinson Hyperlegible","d":"atkinson-400-i-latin-ext.woff2","w":"400","s":"italic","u":"U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"},{"a":"Atkinson Hyperlegible","d":"atkinson-400-i-latin.woff2","w":"400","s":"italic","u":"U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"},{"a":"Atkinson Hyperlegible","d":"atkinson-400-latin-ext.woff2","w":"400","s":"normal","u":"U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"},{"a":"Atkinson Hyperlegible","d":"atkinson-400-latin.woff2","w":"400","s":"normal","u":"U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"},{"a":"Atkinson Hyperlegible","d":"atkinson-700-latin-ext.woff2","w":"700","s":"normal","u":"U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"},{"a":"Atkinson Hyperlegible","d":"atkinson-700-latin.woff2","w":"700","s":"normal","u":"U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"},{"a":"Bricolage Grotesque","d":"bricolage-600_800-latin-ext.woff2","w":"600 800","s":"normal","u":"U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"},{"a":"Bricolage Grotesque","d":"bricolage-600_800-latin.woff2","w":"600 800","s":"normal","u":"U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"},{"a":"Literata","d":"literata-400_500-i-latin-ext.woff2","w":"400 500","s":"italic","u":"U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"},{"a":"Literata","d":"literata-400_500-i-latin.woff2","w":"400 500","s":"italic","u":"U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"},{"a":"Literata","d":"literata-400_600-latin-ext.woff2","w":"400 600","s":"normal","u":"U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"},{"a":"Literata","d":"literata-400_600-latin.woff2","w":"400 600","s":"normal","u":"U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"},{"a":"Noto Naskh Arabic","d":"naskh-500_700-arabic.woff2","w":"500 700","s":"normal","u":"U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1"}]}</script><script src="gezegen.js"></script><script src="yol.js"></script></body></html>
